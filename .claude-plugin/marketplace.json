@@ -1,0 +1,8 @@
+{
+  "name": "website-studio",
+  "description": "Website design skills for Claude Code",
+  "owner": { "name": "Jayraj2304" },
+  "plugins": [
+    { "name": "website-studio", "source": "./", "description": "Build or redesign a company website without the AI look." }
+  ]
+}

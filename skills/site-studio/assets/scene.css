@@ -1,0 +1,21 @@
+/* Skeleton of a scroll scene.
+   <section class="scene" style="--len: 240svh"><div class="scene__pin"> layers </div></section>
+   First write the page so it is complete without any of this. */
+.scene, .scene__pin { position: relative; }
+.stop { position: absolute; left: 0; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene { height: calc(var(--len) + 100lvh); view-timeline: --scene block; --clear: calc(var(--bar, 0px) + 100lvh - 100svh); }
+    .scene__pin { position: sticky; top: 0; height: 100lvh; overflow: clip; }
+    /* a layer that arrives between 20 and 80 svh into the scene, and leaves between 140 and 180.
+       1ms in both is needed: without it the build tool turns them into jumps */
+    .scene__layer {
+      animation: scene-in 1ms linear both, scene-out 1ms linear both;
+      animation-timeline: --scene;
+      animation-range: contain 20svh contain 80svh, contain 140svh contain 180svh;
+    }
+    /* replace both with the movement chosen for this section in the motion table */
+    @keyframes scene-in { from { translate: 0 100%; } }
+    @keyframes scene-out { to { translate: 0 -100%; } }
+  }
+}

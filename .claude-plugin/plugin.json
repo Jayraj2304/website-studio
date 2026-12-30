@@ -1,0 +1,9 @@
+{
+  "name": "website-studio",
+  "version": "1.0.0",
+  "description": "Four skills that build or redesign a company website without the AI look: the order of work, reel scouting, library choice with an anti-slop check, and a different movement for every section.",
+  "author": { "name": "Jayraj2304", "url": "https://github.com/Jayraj2304" },
+  "homepage": "https://github.com/Jayraj2304/website-studio",
+  "repository": "https://github.com/Jayraj2304/website-studio",
+  "keywords": ["web-design", "landing-page", "anti-slop", "animation", "ui-library", "mobile"]
+}

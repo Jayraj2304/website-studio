@@ -1,0 +1,14 @@
+/* A row swiped sideways on touch screens, a normal block everywhere else.
+   <section><div data-swipe> one child per step </div><Swipe say="Swipe to see each step" steps={[...]} /></section> */
+.swipe { display: none; }
+@media (max-width: 799px) and (max-aspect-ratio: 6/5), (hover: none) and (min-height: 501px) {
+  [data-swipe] { display: flex; overflow: auto hidden; padding-bottom: 58px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  [data-swipe]::-webkit-scrollbar { display: none; }
+  [data-swipe] > * { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  /* lies over the foot of the row and lets the finger through, so the words that say swipe can be swiped too */
+  .swipe { position: relative; display: flex; align-items: center; gap: 18px; height: 58px; margin-top: -58px; padding-inline: 20px; pointer-events: none; }
+  .swipe > p { margin: 0; font-size: 17px; font-weight: 600; white-space: nowrap; }
+  .swipe > div { flex: 1; min-width: 0; height: 100%; display: flex; }
+  .swipe button { flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: linear-gradient(currentColor, currentColor) 50% / calc(100% - 9px) 4px no-repeat; opacity: 0.35; }
+  .swipe [aria-current] { opacity: 1; }
+}
